@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Ghor - Graphic Design Marketplace</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f6fa;color:#222}
+header{background:#172554;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:27px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin-left:18px}
+.hero{text-align:center;padding:65px 15px;background:linear-gradient(120deg,#1e3a8a,#4338ca);color:white}
+.hero h1{font-size:36px;margin-bottom:15px}
+.hero p{font-size:17px}
+.search{margin:25px auto 0;max-width:500px}
+.search input{width:100%;padding:14px;border:0;border-radius:8px;font-size:16px}
+.container{padding:35px 7%}
+h2{margin-bottom:22px}
+.categories{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:35px}
+.categories button{padding:11px 20px;border:0;border-radius:7px;background:white;cursor:pointer}
+.categories button:hover{background:#dbeafe}
+.designs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #00000012}
+.preview{height:155px;background:#e0e7ff;display:flex;align-items:center;justify-content:center;color:#3730a3;font-size:23px;font-weight:bold}
+.card-content{padding:16px}
+.card h3{margin-bottom:10px}
+.card p{color:#666;font-size:14px;margin-bottom:14px}
+.card a{display:inline-block;background:#16a34a;color:white;padding:10px 14px;text-decoration:none;border-radius:6px}
+footer{text-align:center;background:#172554;color:white;padding:25px;margin-top:40px}
+@media(max-width:600px){.hero h1{font-size:27px}nav a{margin-left:8px;font-size:14px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Design Ghor</div>
+<nav>
+<a href="#">Home</a>
+<a href="#designs">Designs</a>
+<a href="#categories">Categories</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>আপনার পছন্দের ডিজাইন খুঁজুন</h1>
+<p>সেরা Graphic Design Collection এক জায়গায়</p>
+<div class="search">
+<input type="text" id="search" placeholder="ডিজাইন খুঁজুন..." oninput="searchDesign()">
+</div>
+</section>
+
+<main class="container">
+
+<h2 id="categories">ডিজাইন ক্যাটাগরি</h2>
+<div class="categories">
+<button onclick="filterDesign('all')">সব ডিজাইন</button>
+<button onclick="filterDesign('ব্যানার')">ব্যানার</button>
+<button onclick="filterDesign('লোগো')">লোগো</button>
+<button onclick="filterDesign('পোস্টার')">পোস্টার</button>
+<button onclick="filterDesign('স্মরণিকা')">স্মরণিকা</button>
+</div>
+
+<h2 id="designs">জনপ্রিয় ডিজাইন</h2>
+
+<div class="designs" id="designList">
+
+<div class="card" data-category="ব্যানার">
+<div class="preview">ব্যানার ডিজাইন</div>
+<div class="card-content">
+<h3>আকর্ষণীয় ব্যানার ডিজাইন</h3>
+<p>ফরম্যাট: PSD / AI / PDF</p>
+<a href="#" onclick="contactWhatsApp(event)">Password নিতে যোগাযোগ করুন</a>
+</div>
+</div>
+
+<div class="card" data-category="লোগো">
+<div class="preview">লোগো ডিজাইন</div>
+<div class="card-content">
+<h3>প্রফেশনাল লোগো</h3>
+<p>ফরম্যাট: AI / PNG / PDF</p>
+<a href="#" onclick="contactWhatsApp(event)">Password নিতে যোগাযোগ করুন</a>
+</div>
+</div>
+
+<div class="card" data-category="পোস্টার">
+<div class="preview">পোস্টার ডিজাইন</div>
+<div class="card-content">
+<h3>ইভেন্ট পোস্টার</h3>
+<p>ফরম্যাট: PSD / JPG / PDF</p>
+<a href="#" onclick="contactWhatsApp(event)">Password নিতে যোগাযোগ করুন</a>
+</div>
+</div>
+
+<div class="card" data-category="স্মরণিকা">
+<div class="preview">স্মরণিকা ডিজাইন</div>
+<div class="card-content">
+<h3>স্মরণিকা কভার</h3>
+<p>ফরম্যাট: PSD / PDF</p>
+<a href="#" onclick="contactWhatsApp(event)">Password নিতে যোগাযোগ করুন</a>
+</div>
+</div>
+
+</div>
+</main>
+
+<footer>
+<p>© 2026 Design Ghor | Online Graphic Design Marketplace</p>
+</footer>
+
+<script>
+function filterDesign(category){
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=(category==='all'||card.dataset.category===category)?'block':'none';
+});
+}
+
+function searchDesign(){
+let value=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(value)?'block':'none';
+});
+}
+
+function contactWhatsApp(event){
+event.preventDefault();
+alert('WhatsApp নম্বর এখনো সেট করা হয়নি।');
+}
+</script>
+
+</body>
+</html>
