@@ -7,6 +7,8 @@
 <title>Design Ghor | Graphic Design Marketplace</title>
 <meta name="description" content="Design Ghor - আপনার পছন্দের গ্রাফিক ডিজাইন খুঁজুন।">
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial,sans-serif;background:#f8fafc;color:#172033}
@@ -34,8 +36,8 @@ nav a:hover{color:#60a5fa}
 .card h3{font-size:19px;margin-bottom:10px}
 .card p{font-size:14px;color:#64748b;margin-bottom:18px}
 .contact{display:inline-block;background:#16a34a;color:white;text-decoration:none;padding:11px 15px;border-radius:7px;font-size:14px}
-.contact:hover{background:#15803d}
-.empty{display:none;text-align:center;padding:35px;color:#64748b}
+.empty{text-align:center;padding:35px;color:#64748b;display:none}
+.status{text-align:center;padding:20px;color:#64748b}
 .cta{margin-top:55px;background:#eff6ff;padding:40px 20px;text-align:center;border-radius:15px}
 .cta h2{margin-bottom:12px}
 .cta p{color:#64748b;margin-bottom:20px}
@@ -89,52 +91,14 @@ nav a{font-size:13px}
 
 <h2 class="section-title" id="designs">আমাদের ডিজাইন কালেকশন</h2>
 
-<div class="designs" id="designList">
-
-<div class="card" data-category="ব্যানার">
-<div class="preview">ব্যানার ডিজাইন</div>
-<div class="card-content">
-<h3>ব্যানার ডিজাইন</h3>
-<p>ফরম্যাট: PSD / AI / PDF</p>
-<a class="contact" href="#" onclick="contactWhatsApp(event,'ব্যানার ডিজাইন')">যোগাযোগ করুন</a>
-</div>
-</div>
-
-<div class="card" data-category="লোগো">
-<div class="preview">লোগো ডিজাইন</div>
-<div class="card-content">
-<h3>প্রফেশনাল লোগো</h3>
-<p>ফরম্যাট: AI / PNG / PDF</p>
-<a class="contact" href="#" onclick="contactWhatsApp(event,'লোগো ডিজাইন')">যোগাযোগ করুন</a>
-</div>
-</div>
-
-<div class="card" data-category="পোস্টার">
-<div class="preview">পোস্টার ডিজাইন</div>
-<div class="card-content">
-<h3>ইভেন্ট পোস্টার</h3>
-<p>ফরম্যাট: PSD / JPG / PDF</p>
-<a class="contact" href="#" onclick="contactWhatsApp(event,'পোস্টার ডিজাইন')">যোগাযোগ করুন</a>
-</div>
-</div>
-
-<div class="card" data-category="স্মরণিকা">
-<div class="preview">স্মরণিকা ডিজাইন</div>
-<div class="card-content">
-<h3>স্মরণিকা কভার</h3>
-<p>ফরম্যাট: PSD / PDF</p>
-<a class="contact" href="#" onclick="contactWhatsApp(event,'স্মরণিকা ডিজাইন')">যোগাযোগ করুন</a>
-</div>
-</div>
-
-</div>
-
+<div class="status" id="status">ডিজাইন লোড হচ্ছে...</div>
+<div class="designs" id="designList"></div>
 <div class="empty" id="empty">কোনো ডিজাইন পাওয়া যায়নি।</div>
 
 <section class="cta" id="contact">
 <h2>আপনার পছন্দের ডিজাইন প্রয়োজন?</h2>
 <p>ডিজাইন সম্পর্কে জানতে আমাদের সঙ্গে যোগাযোগ করুন।</p>
-<a class="contact" href="https://wa.me/8801963381807" target="_blank">WhatsApp-এ যোগাযোগ</a>
+<a class="contact" href="https://wa.me/8801963381807" target="_blank" rel="noopener">WhatsApp-এ যোগাযোগ</a>
 </section>
 
 </main>
@@ -145,36 +109,115 @@ nav a{font-size:13px}
 </footer>
 
 <script>
-let selectedCategory='all';
+const SUPABASE_URL = "https://yokzdbvrzkelpejyewpr.supabase.co";
+const SUPABASE_KEY = "sb_publishable_HqeBsU0v1KqSvBHFWJAUZg_u4QeEjCN";
 
-function filterDesign(category,button){
-selectedCategory=category;
-document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
-button.classList.add('active');
-searchDesign();
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let allDesigns = [];
+let selectedCategory = "all";
+
+async function loadDesigns() {
+  const status = document.getElementById("status");
+
+  const { data, error } = await supabaseClient
+    .from("public_designs")
+    .select("id,title,category,description,file_format")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    status.textContent = "ডিজাইন লোড করা যায়নি। Supabase View ও অনুমতি পরীক্ষা করতে হবে।";
+    console.error("Supabase error:", error);
+    return;
+  }
+
+  allDesigns = data || [];
+  status.style.display = "none";
+  searchDesign();
 }
 
-function searchDesign(){
-const value=document.getElementById('search').value.toLowerCase();
-let visible=0;
+function renderDesigns(designs) {
+  const list = document.getElementById("designList");
+  const empty = document.getElementById("empty");
 
-document.querySelectorAll('.card').forEach(card=>{
-const categoryMatch=selectedCategory==='all'||card.dataset.category===selectedCategory;
-const textMatch=card.innerText.toLowerCase().includes(value);
-card.style.display=categoryMatch&&textMatch?'block':'none';
-if(categoryMatch&&textMatch)visible++;
-});
+  list.innerHTML = "";
 
-document.getElementById('empty').style.display=visible?'none':'block';
+  if (!designs.length) {
+    empty.style.display = "block";
+    return;
+  }
+
+  empty.style.display = "none";
+
+  designs.forEach(design => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const preview = document.createElement("div");
+    preview.className = "preview";
+    preview.textContent = design.category || "Design";
+
+    const content = document.createElement("div");
+    content.className = "card-content";
+
+    const title = document.createElement("h3");
+    title.textContent = design.title || "Untitled Design";
+
+    const description = document.createElement("p");
+    description.textContent =
+      design.description ||
+      ("ফরম্যাট: " + (design.file_format || "তথ্য নেই"));
+
+    const link = document.createElement("a");
+    link.className = "contact";
+    link.href = "https://wa.me/8801963381807?text=" +
+      encodeURIComponent("আমি " + (design.title || "এই ডিজাইন") + " সম্পর্কে জানতে চাই।");
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "যোগাযোগ করুন";
+
+    content.append(title, description, link);
+    card.append(preview, content);
+    list.appendChild(card);
+  });
 }
 
-document.getElementById('search').addEventListener('input',searchDesign);
+function filterDesign(category, button) {
+  selectedCategory = category;
 
-function contactWhatsApp(event,design){
-event.preventDefault();
-const message=encodeURIComponent('আমি '+design+' সম্পর্কে জানতে চাই।');
-window.open('https://wa.me/8801963381807?text='+message,'_blank');
+  document.querySelectorAll(".categories button")
+    .forEach(b => b.classList.remove("active"));
+
+  button.classList.add("active");
+  searchDesign();
 }
+
+function searchDesign() {
+  const value = document.getElementById("search").value.toLowerCase();
+
+  const filtered = allDesigns.filter(design => {
+    const categoryMatch =
+      selectedCategory === "all" ||
+      design.category === selectedCategory;
+
+    const textMatch =
+      (design.title || "").toLowerCase().includes(value) ||
+      (design.category || "").toLowerCase().includes(value) ||
+      (design.description || "").toLowerCase().includes(value);
+
+    return categoryMatch && textMatch;
+  });
+
+  renderDesigns(filtered);
+}
+
+document.getElementById("search")
+  .addEventListener("input", searchDesign);
+
+loadDesigns();
 </script>
 
 </body>
