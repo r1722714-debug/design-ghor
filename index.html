@@ -4,76 +4,99 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Design Ghor - Graphic Design Marketplace</title>
+<title>Design Ghor | Graphic Design Marketplace</title>
+<meta name="description" content="Design Ghor - আপনার পছন্দের গ্রাফিক ডিজাইন খুঁজুন।">
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f5f6fa;color:#222}
-header{background:#172554;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:27px;font-weight:bold}
-nav a{color:white;text-decoration:none;margin-left:18px}
-.hero{text-align:center;padding:65px 15px;background:linear-gradient(120deg,#1e3a8a,#4338ca);color:white}
-.hero h1{font-size:36px;margin-bottom:15px}
-.hero p{font-size:17px}
-.search{margin:25px auto 0;max-width:500px}
-.search input{width:100%;padding:14px;border:0;border-radius:8px;font-size:16px}
-.container{padding:35px 7%}
-h2{margin-bottom:22px}
-.categories{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:35px}
-.categories button{padding:11px 20px;border:0;border-radius:7px;background:white;cursor:pointer}
-.categories button:hover{background:#dbeafe}
-.designs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #00000012}
-.preview{height:155px;background:#e0e7ff;display:flex;align-items:center;justify-content:center;color:#3730a3;font-size:23px;font-weight:bold}
-.card-content{padding:16px}
-.card h3{margin-bottom:10px}
-.card p{color:#666;font-size:14px;margin-bottom:14px}
-.card a{display:inline-block;background:#16a34a;color:white;padding:10px 14px;text-decoration:none;border-radius:6px}
-footer{text-align:center;background:#172554;color:white;padding:25px;margin-top:40px}
-@media(max-width:600px){.hero h1{font-size:27px}nav a{margin-left:8px;font-size:14px}}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f8fafc;color:#172033}
+header{background:#111827;color:white;padding:18px 7%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.logo{font-size:27px;font-weight:800;color:#fff}
+.logo span{color:#60a5fa}
+nav{display:flex;gap:24px}
+nav a{color:white;text-decoration:none;font-size:15px}
+nav a:hover{color:#60a5fa}
+.hero{background:linear-gradient(120deg,#172554,#4338ca,#2563eb);color:white;text-align:center;padding:85px 15px}
+.hero h1{font-size:40px;margin-bottom:18px}
+.hero p{font-size:17px;line-height:1.8;color:#dbeafe}
+.search{max-width:550px;margin:30px auto 0}
+.search input{width:100%;padding:17px 20px;border:0;border-radius:10px;font-size:16px;outline:none}
+.container{max-width:1200px;margin:auto;padding:50px 20px}
+.section-title{font-size:27px;margin-bottom:25px}
+.categories{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:45px}
+.categories button{border:1px solid #dbeafe;background:white;padding:12px 22px;border-radius:8px;cursor:pointer;font-size:15px}
+.categories button:hover,.categories button.active{background:#2563eb;color:white;border-color:#2563eb}
+.designs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}
+.card{background:white;border-radius:14px;overflow:hidden;border:1px solid #e5e7eb;transition:.25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 28px #00000012}
+.preview{height:180px;background:linear-gradient(135deg,#dbeafe,#e0e7ff);display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:bold;color:#3730a3}
+.card-content{padding:20px}
+.card h3{font-size:19px;margin-bottom:10px}
+.card p{font-size:14px;color:#64748b;margin-bottom:18px}
+.contact{display:inline-block;background:#16a34a;color:white;text-decoration:none;padding:11px 15px;border-radius:7px;font-size:14px}
+.contact:hover{background:#15803d}
+.empty{display:none;text-align:center;padding:35px;color:#64748b}
+.cta{margin-top:55px;background:#eff6ff;padding:40px 20px;text-align:center;border-radius:15px}
+.cta h2{margin-bottom:12px}
+.cta p{color:#64748b;margin-bottom:20px}
+footer{background:#111827;color:white;text-align:center;padding:30px 15px;margin-top:50px}
+footer p{font-size:14px;color:#cbd5e1;line-height:2}
+@media(max-width:600px){
+header{justify-content:center;text-align:center}
+nav{width:100%;justify-content:center;gap:15px}
+nav a{font-size:13px}
+.hero{padding:65px 15px}
+.hero h1{font-size:28px}
+.hero p{font-size:15px}
+.section-title{font-size:23px}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<div class="logo">Design Ghor</div>
+<div class="logo">Design <span>Ghor</span></div>
 <nav>
-<a href="#">Home</a>
-<a href="#designs">Designs</a>
-<a href="#categories">Categories</a>
+<a href="#">হোম</a>
+<a href="#designs">ডিজাইন</a>
+<a href="#categories">ক্যাটাগরি</a>
+<a href="#contact">যোগাযোগ</a>
 </nav>
 </header>
 
 <section class="hero">
-<h1>আপনার পছন্দের ডিজাইন খুঁজুন</h1>
-<p>সেরা Graphic Design Collection এক জায়গায়</p>
+<h1>আপনার সৃজনশীলতার ঠিকানা</h1>
+<p>সেরা Graphic Design Collection এখন এক জায়গায়।<br>
+আপনার প্রয়োজনীয় ডিজাইন খুঁজুন সহজেই।</p>
 <div class="search">
-<input type="text" id="search" placeholder="ডিজাইন খুঁজুন..." oninput="searchDesign()">
+<input type="text" id="search" placeholder="ডিজাইনের নাম লিখে খুঁজুন...">
 </div>
 </section>
 
 <main class="container">
 
-<h2 id="categories">ডিজাইন ক্যাটাগরি</h2>
+<h2 class="section-title" id="categories">ডিজাইন ক্যাটাগরি</h2>
+
 <div class="categories">
-<button onclick="filterDesign('all')">সব ডিজাইন</button>
-<button onclick="filterDesign('ব্যানার')">ব্যানার</button>
-<button onclick="filterDesign('লোগো')">লোগো</button>
-<button onclick="filterDesign('পোস্টার')">পোস্টার</button>
-<button onclick="filterDesign('স্মরণিকা')">স্মরণিকা</button>
+<button class="active" onclick="filterDesign('all',this)">সব ডিজাইন</button>
+<button onclick="filterDesign('ব্যানার',this)">ব্যানার</button>
+<button onclick="filterDesign('লোগো',this)">লোগো</button>
+<button onclick="filterDesign('পোস্টার',this)">পোস্টার</button>
+<button onclick="filterDesign('স্মরণিকা',this)">স্মরণিকা</button>
+<button onclick="filterDesign('অন্যান্য',this)">অন্যান্য</button>
 </div>
 
-<h2 id="designs">জনপ্রিয় ডিজাইন</h2>
+<h2 class="section-title" id="designs">আমাদের ডিজাইন কালেকশন</h2>
 
 <div class="designs" id="designList">
 
 <div class="card" data-category="ব্যানার">
 <div class="preview">ব্যানার ডিজাইন</div>
 <div class="card-content">
-<h3>আকর্ষণীয় ব্যানার ডিজাইন</h3>
+<h3>ব্যানার ডিজাইন</h3>
 <p>ফরম্যাট: PSD / AI / PDF</p>
-<a href="#" onclick="contactWhatsApp(event)">Password নিতে যোগাযোগ করুন</a>
+<a class="contact" href="#" onclick="contactWhatsApp(event,'ব্যানার ডিজাইন')">যোগাযোগ করুন</a>
 </div>
 </div>
 
@@ -82,7 +105,7 @@ footer{text-align:center;background:#172554;color:white;padding:25px;margin-top:
 <div class="card-content">
 <h3>প্রফেশনাল লোগো</h3>
 <p>ফরম্যাট: AI / PNG / PDF</p>
-<a href="#" onclick="contactWhatsApp(event)">Password নিতে যোগাযোগ করুন</a>
+<a class="contact" href="#" onclick="contactWhatsApp(event,'লোগো ডিজাইন')">যোগাযোগ করুন</a>
 </div>
 </div>
 
@@ -91,7 +114,7 @@ footer{text-align:center;background:#172554;color:white;padding:25px;margin-top:
 <div class="card-content">
 <h3>ইভেন্ট পোস্টার</h3>
 <p>ফরম্যাট: PSD / JPG / PDF</p>
-<a href="#" onclick="contactWhatsApp(event)">Password নিতে যোগাযোগ করুন</a>
+<a class="contact" href="#" onclick="contactWhatsApp(event,'পোস্টার ডিজাইন')">যোগাযোগ করুন</a>
 </div>
 </div>
 
@@ -100,34 +123,57 @@ footer{text-align:center;background:#172554;color:white;padding:25px;margin-top:
 <div class="card-content">
 <h3>স্মরণিকা কভার</h3>
 <p>ফরম্যাট: PSD / PDF</p>
-<a href="#" onclick="contactWhatsApp(event)">Password নিতে যোগাযোগ করুন</a>
+<a class="contact" href="#" onclick="contactWhatsApp(event,'স্মরণিকা ডিজাইন')">যোগাযোগ করুন</a>
 </div>
 </div>
 
 </div>
+
+<div class="empty" id="empty">কোনো ডিজাইন পাওয়া যায়নি।</div>
+
+<section class="cta" id="contact">
+<h2>আপনার পছন্দের ডিজাইন প্রয়োজন?</h2>
+<p>ডিজাইন সম্পর্কে জানতে আমাদের সঙ্গে যোগাযোগ করুন।</p>
+<a class="contact" href="https://wa.me/8801963381807" target="_blank">WhatsApp-এ যোগাযোগ</a>
+</section>
+
 </main>
 
 <footer>
-<p>© 2026 Design Ghor | Online Graphic Design Marketplace</p>
+<p>© 2026 Design Ghor. All Rights Reserved.</p>
+<p>Online Graphic Design Marketplace</p>
 </footer>
 
 <script>
-function filterDesign(category){
-document.querySelectorAll('.card').forEach(card=>{
-card.style.display=(category==='all'||card.dataset.category===category)?'block':'none';
-});
+let selectedCategory='all';
+
+function filterDesign(category,button){
+selectedCategory=category;
+document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+searchDesign();
 }
 
 function searchDesign(){
-let value=document.getElementById('search').value.toLowerCase();
+const value=document.getElementById('search').value.toLowerCase();
+let visible=0;
+
 document.querySelectorAll('.card').forEach(card=>{
-card.style.display=card.innerText.toLowerCase().includes(value)?'block':'none';
+const categoryMatch=selectedCategory==='all'||card.dataset.category===selectedCategory;
+const textMatch=card.innerText.toLowerCase().includes(value);
+card.style.display=categoryMatch&&textMatch?'block':'none';
+if(categoryMatch&&textMatch)visible++;
 });
+
+document.getElementById('empty').style.display=visible?'none':'block';
 }
 
-function contactWhatsApp(event){
+document.getElementById('search').addEventListener('input',searchDesign);
+
+function contactWhatsApp(event,design){
 event.preventDefault();
-alert('WhatsApp নম্বর এখনো সেট করা হয়নি।');
+const message=encodeURIComponent('আমি '+design+' সম্পর্কে জানতে চাই।');
+window.open('https://wa.me/8801963381807?text='+message,'_blank');
 }
 </script>
 
