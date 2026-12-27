@@ -51,6 +51,7 @@ footer p{font-size:14px;color:#cbd5e1;line-height:2}
 .image-modal.show{display:flex}
 .image-modal img{max-width:95%;max-height:85vh;object-fit:contain;border-radius:8px}
 .modal-close{position:absolute;top:20px;right:30px;color:white;font-size:40px;cursor:pointer;background:none;border:0}
+
 @media(max-width:600px){
 header{justify-content:center;text-align:center}
 nav{width:100%;justify-content:center;gap:15px}
@@ -132,7 +133,8 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-const BUCKET_NAME = "design-files";
+// Public preview images are stored separately
+const BUCKET_NAME = "design-previews";
 
 let allDesigns = [];
 let selectedCategory = "all";
@@ -153,23 +155,17 @@ async function loadDesigns() {
 
   allDesigns = data || [];
 
-  // Create temporary signed preview URLs
+  // Generate public preview image URLs
   await Promise.all(allDesigns.map(async design => {
     design.previewUrl = null;
 
     if (!design.preview_path) return;
 
-    const { data: imageData, error: imageError } =
-      await supabaseClient.storage
-        .from(BUCKET_NAME)
-        .createSignedUrl(design.preview_path, 3600);
+    const { data: imageData } = supabaseClient.storage
+      .from(BUCKET_NAME)
+      .getPublicUrl(design.preview_path);
 
-    if (imageError) {
-      console.error("Preview error:", design.preview_path, imageError);
-      return;
-    }
-
-    design.previewUrl = imageData.signedUrl;
+    design.previewUrl = imageData.publicUrl;
   }));
 
   status.style.display = "none";
