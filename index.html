@@ -37,7 +37,14 @@ nav a:hover{color:#60a5fa}
 .card-content{padding:20px}
 .card h3{font-size:19px;margin-bottom:10px}
 .card p{font-size:14px;color:#64748b;margin-bottom:18px;line-height:1.6}
-.contact{display:inline-block;background:#16a34a;color:white;text-decoration:none;padding:11px 15px;border-radius:7px;font-size:14px}
+.contact{display:inline-block;background:#16a34a;color:white;text-decoration:none;padding:11px 15px;border-radius:7px;font-size:14px;border:0;cursor:pointer}
+.download-box{margin-top:18px;padding-top:16px;border-top:1px solid #e5e7eb}
+.download-box label{display:block;font-size:14px;font-weight:bold;margin-bottom:8px}
+.download-box input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px;font-size:14px;margin-bottom:10px}
+.download-btn{width:100%;padding:12px;background:#2563eb;color:white;border:0;border-radius:7px;font-size:14px;font-weight:bold;cursor:pointer}
+.download-btn:hover{background:#1d4ed8}
+.download-btn:disabled{background:#94a3b8;cursor:not-allowed}
+.download-message{font-size:13px;margin-top:9px;line-height:1.5;min-height:18px}
 .empty{text-align:center;padding:35px;color:#64748b;display:none}
 .status{text-align:center;padding:20px;color:#64748b}
 .cta{margin-top:55px;background:#eff6ff;padding:40px 20px;text-align:center;border-radius:15px}
@@ -45,8 +52,6 @@ nav a:hover{color:#60a5fa}
 .cta p{color:#64748b;margin-bottom:20px}
 footer{background:#111827;color:white;text-align:center;padding:30px 15px;margin-top:50px}
 footer p{font-size:14px;color:#cbd5e1;line-height:2}
-
-/* Image Preview Modal */
 .image-modal{display:none;position:fixed;z-index:9999;inset:0;background:rgba(0,0,0,.92);align-items:center;justify-content:center;padding:25px}
 .image-modal.show{display:flex}
 .image-modal img{max-width:95%;max-height:85vh;object-fit:contain;border-radius:8px}
@@ -118,7 +123,6 @@ nav a{font-size:13px}
 <p>Online Graphic Design Marketplace</p>
 </footer>
 
-<!-- Image Modal -->
 <div class="image-modal" id="imageModal">
 <button class="modal-close" onclick="closeImage()" aria-label="Close">&times;</button>
 <img id="modalImage" src="" alt="Design Preview">
@@ -133,7 +137,6 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-// Public preview images are stored separately
 const BUCKET_NAME = "design-previews";
 
 let allDesigns = [];
@@ -155,7 +158,6 @@ async function loadDesigns() {
 
   allDesigns = data || [];
 
-  // Generate public preview image URLs
   await Promise.all(allDesigns.map(async design => {
     design.previewUrl = null;
 
@@ -205,9 +207,7 @@ function renderDesigns(designs) {
       });
 
       preview.appendChild(img);
-      preview.addEventListener("click", () => {
-        openImage(design.previewUrl);
-      });
+      preview.addEventListener("click", () => openImage(design.previewUrl));
     } else {
       preview.textContent = design.category || "Design";
       preview.classList.add("no-image");
@@ -232,7 +232,90 @@ function renderDesigns(designs) {
     link.rel = "noopener";
     link.textContent = "যোগাযোগ করুন";
 
-    content.append(title, description, link);
+    // Secure download section
+    const downloadBox = document.createElement("div");
+    downloadBox.className = "download-box";
+
+    const label = document.createElement("label");
+    label.textContent = "ডাউনলোড পাসওয়ার্ড";
+
+    const passwordInput = document.createElement("input");
+    passwordInput.type = "password";
+    passwordInput.placeholder = "আপনার পাসওয়ার্ড লিখুন";
+    passwordInput.autocomplete = "off";
+
+    const downloadButton = document.createElement("button");
+    downloadButton.className = "download-btn";
+    downloadButton.textContent = "Download Design";
+
+    const message = document.createElement("div");
+    message.className = "download-message";
+
+    downloadButton.addEventListener("click", async () => {
+      const password = passwordInput.value.trim();
+
+      if (!password) {
+        message.style.color = "#dc2626";
+        message.textContent = "দয়া করে পাসওয়ার্ড লিখুন।";
+        passwordInput.focus();
+        return;
+      }
+
+      downloadButton.disabled = true;
+      downloadButton.textContent = "যাচাই হচ্ছে...";
+      message.style.color = "#64748b";
+      message.textContent = "পাসওয়ার্ড যাচাই করা হচ্ছে...";
+
+      try {
+        const { data, error } = await supabaseClient.functions.invoke(
+          "secure-download",
+          {
+            body: {
+              design_id: design.id,
+              password: password
+            }
+          }
+        );
+
+        if (error) {
+          console.error("Download function error:", error);
+          throw new Error("সার্ভারের সঙ্গে যোগাযোগ করা যায়নি। আবার চেষ্টা করুন।");
+        }
+
+        if (!data || !data.success || !data.download_url) {
+          throw new Error(
+            data?.error || data?.message || "ভুল পাসওয়ার্ড অথবা ডাউনলোড করা যাচ্ছে না।"
+          );
+        }
+
+        message.style.color = "#15803d";
+        message.textContent = "সফল! ডাউনলোড শুরু হচ্ছে...";
+
+        const downloadLink = document.createElement("a");
+        downloadLink.href = data.download_url;
+        downloadLink.style.display = "none";
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        downloadLink.remove();
+
+        passwordInput.value = "";
+
+      } catch (err) {
+        console.error("Download error:", err);
+        message.style.color = "#dc2626";
+        message.textContent = err.message || "ডাউনলোড ব্যর্থ হয়েছে।";
+      } finally {
+        downloadButton.disabled = false;
+        downloadButton.textContent = "Download Design";
+      }
+    });
+
+    passwordInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") downloadButton.click();
+    });
+
+    downloadBox.append(label, passwordInput, downloadButton, message);
+    content.append(title, description, link, downloadBox);
     card.append(preview, content);
     list.appendChild(card);
   });
