@@ -10,85 +10,32 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:Arial,sans-serif;
-  background:#f1f5f9;
-  color:#172033;
-  min-height:100vh;
-}
-header{
-  background:#111827;
-  color:white;
-  padding:20px 7%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
+body{font-family:Arial,sans-serif;background:#f1f5f9;color:#172033;min-height:100vh}
+header{background:#111827;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:25px;font-weight:bold}
 .logo span{color:#60a5fa}
 header a{color:white;text-decoration:none}
-.container{
-  max-width:480px;
-  margin:55px auto;
-  padding:20px;
-}
-.panel{
-  background:white;
-  padding:30px;
-  border-radius:14px;
-  box-shadow:0 8px 25px #0000000d;
-}
+.container{max-width:480px;margin:55px auto;padding:20px}
+.panel{background:white;padding:30px;border-radius:14px;box-shadow:0 8px 25px #0000000d}
 h1{text-align:center;font-size:25px;margin-bottom:10px}
-.subtitle{
-  text-align:center;
-  color:#64748b;
-  font-size:14px;
-  margin-bottom:25px;
-}
+.subtitle{text-align:center;color:#64748b;font-size:14px;margin-bottom:25px}
 .tabs{display:flex;gap:10px;margin-bottom:25px}
-.tabs button{
-  flex:1;padding:12px;border:1px solid #ddd;
-  background:white;border-radius:7px;cursor:pointer;
-}
-.tabs button.active{
-  background:#2563eb;color:white;border-color:#2563eb;
-}
+.tabs button{flex:1;padding:12px;border:1px solid #ddd;background:white;border-radius:7px;cursor:pointer}
+.tabs button.active{background:#2563eb;color:white;border-color:#2563eb}
 label{display:block;font-size:14px;font-weight:bold;margin:15px 0 7px}
-input{
-  width:100%;padding:13px;
-  border:1px solid #cbd5e1;border-radius:7px;
-  font-size:15px;outline:none;
-}
+input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px;outline:none}
 input:focus{border-color:#2563eb}
-.main-btn{
-  width:100%;padding:14px;margin-top:20px;
-  background:#2563eb;color:white;border:0;
-  border-radius:7px;font-size:16px;font-weight:bold;
-  cursor:pointer;
-}
-.main-btn:disabled{background:#94a3b8;cursor:not-allowed}
-.message{
-  margin-top:15px;font-size:14px;
-  line-height:1.6;text-align:center;
-}
+.main-btn{width:100%;padding:14px;margin-top:20px;background:#2563eb;color:white;border:0;border-radius:7px;font-size:16px;font-weight:bold;cursor:pointer}
+.secondary-btn{width:100%;padding:12px;margin-top:12px;background:#e2e8f0;color:#1e293b;border:0;border-radius:7px;font-size:14px;font-weight:bold;cursor:pointer}
+.main-btn:disabled,.secondary-btn:disabled{background:#94a3b8;cursor:not-allowed}
+.message{margin-top:15px;font-size:14px;line-height:1.6;text-align:center}
 .hidden{display:none!important}
 .dashboard{text-align:center}
 .dashboard h2{margin-bottom:12px}
 .dashboard p{color:#64748b;line-height:1.8}
-.info{
-  background:#eff6ff;padding:18px;
-  border-radius:9px;margin-top:20px;
-  text-align:left;font-size:14px;line-height:2;
-}
-.logout{
-  background:#dc2626;color:white;border:0;
-  padding:12px 25px;border-radius:7px;
-  margin-top:25px;cursor:pointer;font-size:15px;
-}
-.home-link{
-  display:block;text-align:center;margin-top:20px;
-  color:#2563eb;text-decoration:none;
-}
+.info{background:#eff6ff;padding:18px;border-radius:9px;margin-top:20px;text-align:left;font-size:14px;line-height:2}
+.logout{background:#dc2626;color:white;border:0;padding:12px 25px;border-radius:7px;margin-top:25px;cursor:pointer;font-size:15px}
+.home-link{display:block;text-align:center;margin-top:20px;color:#2563eb;text-decoration:none}
 footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
 </style>
 </head>
@@ -120,6 +67,10 @@ footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
       <input id="loginPassword" type="password" placeholder="আপনার Password লিখুন" required>
 
       <button class="main-btn" id="loginButton" type="submit">Login</button>
+
+      <button class="secondary-btn" id="resendButton" type="button">
+        Resend Verification Email
+      </button>
     </form>
 
     <form id="registerForm" class="hidden">
@@ -171,6 +122,9 @@ footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
 const SUPABASE_URL = "https://yokzdbvrzkelpejyewpr.supabase.co";
 const SUPABASE_KEY = "sb_publishable_HqeBsU0v1KqSvBHFWJAUZg_u4QeEjCN";
 
+const REDIRECT_URL =
+  "https://r1722714-debug.github.io/design-ghor/designer.html";
+
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
@@ -187,14 +141,14 @@ function showMessage(text, success = false) {
   message.style.color = success ? "#15803d" : "#dc2626";
 }
 
-function showForm(type) {
+function showForm(type, clearMessage = true) {
   document.getElementById("loginForm").classList.toggle("hidden", type !== "login");
   document.getElementById("registerForm").classList.toggle("hidden", type !== "register");
 
   document.getElementById("loginTab").classList.toggle("active", type === "login");
   document.getElementById("registerTab").classList.toggle("active", type === "register");
 
-  showMessage("");
+  if (clearMessage) showMessage("");
 }
 
 async function loadDashboard(user) {
@@ -279,7 +233,8 @@ document.getElementById("registerForm")
       options: {
         data: {
           full_name: name
-        }
+        },
+        emailRedirectTo: REDIRECT_URL
       }
     });
 
@@ -288,13 +243,14 @@ document.getElementById("registerForm")
     if (data.session) {
       await loadDashboard(data.user);
     } else {
+      document.getElementById("registerForm").reset();
+      showForm("login", false);
+      document.getElementById("loginEmail").value = email;
+
       showMessage(
-        "Registration সফল হয়েছে! আপনার Email Inbox খুলে Verification Link-এ ক্লিক করুন। এরপর Login করুন।",
+        "Registration সফল হয়েছে! আপনার Email Inbox-এ Verification Link পাঠানো হয়েছে।",
         true
       );
-
-      document.getElementById("registerForm").reset();
-      showForm("login");
     }
 
   } catch (error) {
@@ -303,6 +259,48 @@ document.getElementById("registerForm")
   } finally {
     button.disabled = false;
     button.textContent = "Create Account";
+  }
+});
+
+// Resend Verification Email
+document.getElementById("resendButton")
+.addEventListener("click", async function() {
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const button = document.getElementById("resendButton");
+
+  if (!email) {
+    showMessage("প্রথমে Login-এর Email Address লিখুন।");
+    document.getElementById("loginEmail").focus();
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Sending Email...";
+  showMessage("");
+
+  try {
+    const { error } = await supabaseClient.auth.resend({
+      type: "signup",
+      email: email,
+      options: {
+        emailRedirectTo: REDIRECT_URL
+      }
+    });
+
+    if (error) throw error;
+
+    showMessage(
+      "Verification Email আবার পাঠানো হয়েছে। আপনার Inbox ও Spam folder পরীক্ষা করুন।",
+      true
+    );
+
+  } catch (error) {
+    console.error(error);
+    showMessage(error.message || "Email পাঠানো যায়নি।");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Resend Verification Email";
   }
 });
 
